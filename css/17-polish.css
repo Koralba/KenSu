@@ -1,64 +1,34 @@
-/* v1.5.8 UI/UX 質感優化：只改外觀（陰影／層次／字體／互動回饋），不動版面與邏輯。想還原：從 baseball.html 與 sw.js 拿掉本檔即可。 */
-:root{--pl-glass:linear-gradient(180deg,rgba(26,44,68,.72),rgba(8,16,28,.78));--pl-line:rgba(255,255,255,.22);--pl-hi:inset 0 1px 0 rgba(255,255,255,.18);--pl-sh:0 6px 22px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5);--pl-acc:#ffb13b}
-/* 記分板／上方比分條／打序卡：細緻玻璃面板＋上緣高光，數字用等寬 */
-#hud #sb,#hud #bso,#hud #pinfo .pbox,#hud #topbar,#hud #leftCol>div{background:var(--pl-glass);border:1px solid var(--pl-line);box-shadow:var(--pl-sh),var(--pl-hi);-webkit-backdrop-filter:blur(8px) saturate(1.25);backdrop-filter:blur(8px) saturate(1.25)}
-#hud #sb{border-radius:14px}
-#hud #sb table,#hud #bso{font-variant-numeric:tabular-nums;letter-spacing:.02em}
-#hud #sb th{color:#9fc4ff;letter-spacing:.08em}
-#hud #sb td.tot{color:var(--pl-acc);text-shadow:0 0 10px rgba(255,177,59,.45)}
-#hud #sb td.cur{background:linear-gradient(180deg,rgba(255,225,74,.35),rgba(255,225,74,.15));border-radius:4px}
-/* 操作按鈕：統一圓角、柔和內光、按下回饋 */
-#hud #acts .abtn,#hud #touchBtns button,#hud #btnPush,#hud #btnBack{transition:transform .12s ease,filter .15s ease,box-shadow .15s ease;box-shadow:0 4px 12px rgba(0,0,0,.4),var(--pl-hi);text-shadow:0 1px 2px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
-@media (hover:hover){#hud #acts .abtn:hover,#hud #touchBtns button:hover{filter:brightness(1.14) saturate(1.1);transform:translateY(-1px)}}
-#hud #acts .abtn:active,#hud #touchBtns button:active,#hud #btnPush:active,#hud #btnBack:active{transform:translateY(1px) scale(.97);filter:brightness(.94)}
-#hud #acts .abtn.on{box-shadow:0 0 0 1px rgba(255,177,59,.6),0 0 16px rgba(255,150,40,.45),var(--pl-hi)}
-/* 實況字幕：降低大小與遮擋，加強層次（桌機）*/
-body:not(.mob) #caption{background:linear-gradient(90deg,rgba(10,18,30,.82),rgba(10,18,30,.55) 85%,rgba(10,18,30,0));border-left-width:4px;border-radius:0 12px 12px 0;box-shadow:var(--pl-sh)}
-body:not(.mob) #caption .tx{font-size:clamp(14px,1.45vw,20px);line-height:1.5;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-#caption .sm{letter-spacing:.14em;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-/* 提示氣泡／球速／開場卡 */
-#hud #toast{text-shadow:0 2px 0 rgba(0,0,0,.35),0 4px 18px rgba(0,0,0,.5);letter-spacing:.06em}
-#hud #spd{text-shadow:0 2px 10px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
-#venueIntro>*,#intro>*{box-shadow:var(--pl-sh),var(--pl-hi)}
-#venueIntro,#intro{-webkit-font-smoothing:antialiased}
-/* 對話框／選單面板：統一圓角與陰影、柔和進場 */
-#quitDlg .qbox,#pitchPanel,#throwPanel,#pmeter,#penUI,#injOv>*,#rainDelay>*{border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.55),var(--pl-hi);border:1px solid var(--pl-line)}
+/* v1.5.10 UI 微調（只動互動回饋／字級／手機資訊卡精簡；不覆蓋任何面板底色、模糊、邊框、陰影，保留 10／11 檔的 iOS 毛玻璃霧面）。想還原：從 baseball.html 與 sw.js 拿掉本檔。 */
+:root{--pl-acc:#ffb13b}
+#hud #sb table,#hud #bso{font-variant-numeric:tabular-nums}
+/* 按鈕互動回饋（不改外觀底色／陰影） */
+#hud #acts .abtn,#hud #touchBtns button,#hud #btnPush,#hud #btnBack{transition:transform .12s ease,filter .15s ease;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){#hud #acts .abtn:hover,#hud #touchBtns button:hover{filter:brightness(1.12);transform:translateY(-1px)}}
+#hud #acts .abtn:active,#hud #touchBtns button:active,#hud #btnPush:active,#hud #btnBack:active{transform:translateY(1px) scale(.97)}
+/* 字級 */
+body:not(.mob) #caption .tx{font-size:clamp(14px,1.45vw,20px);line-height:1.5}
+body.mob #caption{max-width:min(62vw,560px)}
+body.mob #caption .tx{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (orientation:portrait){body.mob #caption{max-width:calc(100vw - 20px)}}
+#hud #toast{letter-spacing:.06em}
+#hud #spd{font-variant-numeric:tabular-nums}
+/* 面板進場 */
 @keyframes plIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 #quitDlg:not(.hide) .qbox,#pitchPanel:not(.hide),#throwPanel:not(.hide),#pmeter:not(.hide){animation:plIn .22s ease-out both}
-/* 標題主選單按鈕：hover／按下回饋 */
-#title button,#titleMenu button,.menuCard,.mbtn{transition:transform .15s ease,filter .2s ease,box-shadow .2s ease}
-@media (hover:hover){#title button:hover,#titleMenu button:hover,.menuCard:hover,.mbtn:hover{transform:translateY(-2px);filter:brightness(1.1)}}
-#title button:active,#titleMenu button:active,.menuCard:active,.mbtn:active{transform:scale(.98)}
-/* 捲軸與焦點 */
 *{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
 button:focus-visible{outline:2px solid var(--pl-acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* ===== 手機／平板（body.mob）版面整理：資訊條對齊成一排、卡片統一質感、文字不換行爆版、字幕與按鈕不擠在一起 ===== */
-body.mob #topbar{gap:6px;align-items:stretch}
-body.mob #topbar .pbox,body.mob #topbar .pbox:hover{background:linear-gradient(180deg,rgba(18,34,54,.66),rgba(8,16,28,.62))!important;border:1px solid rgba(255,255,255,.2)!important;border-left:3px solid var(--acc,#fff)!important;border-radius:10px!important;padding:4px 8px 5px!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-body.mob #bBox{--acc:#ffc21a}body.mob #pBox{--acc:#58a6ff}
-body.mob #topbar .pbox .n{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-body.mob #topbar .cp{opacity:.96}
-body.mob #topbar .cp .ln{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;gap:0 8px}
-body.mob #topbar .cp .ln+.ln{opacity:.8;font-size:.94em}
-body.mob #bso{background:linear-gradient(180deg,rgba(26,44,68,.78),rgba(8,16,28,.8))!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)}
-/* 底部：操作鈕一排、圓角膠囊；字幕變成一條細長半透明底，不與按鈕重疊 */
-body.mob #acts{gap:6px}
-body.mob #hud #acts .abtn{border-radius:999px;min-height:30px;padding:0 .95em;font-size:12px;border-width:1.5px}
-body.mob #caption{max-width:min(62vw,560px);border-radius:0 999px 999px 0;background:linear-gradient(90deg,rgba(10,18,30,.8),rgba(10,18,30,.5) 90%,rgba(10,18,30,0))!important;border-left-width:3px;padding-right:18px}
-body.mob #caption .tx{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-body.mob #touchBtns button{box-shadow:0 4px 14px rgba(0,0,0,.45)}
-/* 手機直式：資訊卡在上、場景居中、操作區集中在底部 */
-@media (orientation:portrait){body.mob #caption{max-width:calc(100vw - 20px)}}
-/* 手機上方資訊卡：預設精簡（同電腦版：名字＋能力＋戰績一行），點卡片展開詳細 */
-body.ko.mob #koInfo{gap:6px}
-body.ko.mob #koInfo .pn{background:linear-gradient(180deg,rgba(18,34,54,.7),rgba(8,16,28,.66))!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:10px!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)!important}
-body.ko.mob #koInfo .nm{border-radius:9px 9px 0 0!important}
+/* ===== 手機／平板上方球員資訊卡（#koInfo）精簡：名字／能力一行、球種一行、心情一行；戰績與詳細點卡片展開 ===== */
 body.ko.mob #koInfo .st{flex-wrap:nowrap!important;overflow:hidden;white-space:nowrap}
-body.ko.mob #koInfo .ft{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
-body.ko.mob #koInfo .dt{display:none!important}
-body.ko.mob #koInfo.xp .dt{display:flex!important}
-body.ko.mob #koInfo.xp .ft{white-space:normal!important}
-body.ko.mob #koInfo.xp .st{flex-wrap:wrap!important}
-body.ko.mob #koInfo .pz{white-space:nowrap!important;overflow:hidden;flex-wrap:nowrap!important}body.ko.mob #koInfo.xp .pz{white-space:normal!important;flex-wrap:wrap!important}
+body.ko.mob #koInfo .pz{white-space:nowrap!important;overflow:hidden;flex-wrap:nowrap!important}
+body.ko.mob #koInfo .ft{display:none!important}
+body.ko.mob #koInfo .dt{display:flex!important;flex-wrap:nowrap!important;overflow:hidden;white-space:nowrap}
+body.ko.mob #koInfo.xp .ft{display:block!important;white-space:normal!important}
+body.ko.mob #koInfo.xp .st,body.ko.mob #koInfo.xp .pz,body.ko.mob #koInfo.xp .dt{flex-wrap:wrap!important;white-space:normal!important}
+
+/* 手機資訊卡：右側「展開」箭頭（點卡片展開／收起），展開時箭頭翻轉 */
+body.ko.mob #koInfo .pn{cursor:pointer;position:relative}
+body.ko.mob #koInfo .nm::after{content:'';flex:none;width:.5em;height:.5em;margin:0 3px 2px 4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.85;transition:transform .2s ease}
+body.ko.mob #koInfo.xp .nm::after{transform:rotate(-135deg);margin-bottom:-2px}
+body.ko.mob #koInfo.xp .pn{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
