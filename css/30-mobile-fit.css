@@ -1,0 +1,13 @@
+/* v1.16.13 賽前編成：手機／平板整頁可捲動，守位圖與打序表不再被壓扁 */
+@media (max-width:1100px), (max-height:700px) {
+  #lineup .lu2 { height:100%; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
+  #lineup .lu2 > * { flex:0 0 auto !important; }
+  #lineup .lu2 > .act, #lineup .lu2 > main, #lineup .lu2 > main > .ord { max-height:none !important; height:auto !important; overflow:visible !important; }
+  #lineup .lu2 > main { min-height:0; }
+  #lineup .lu2 > main .fld { height:340px !important; min-height:340px; }
+  #lineup .lu2 > footer { position:sticky; bottom:0; z-index:5; background:#0c1626; }
+}
+@media (orientation:landscape) and (max-width:1100px) {
+  #lineup .lu2 > main { grid-template-columns:minmax(0,38%) minmax(0,1fr) !important; }
+  #lineup .lu2 > main > :nth-child(n+3) { grid-column:1 / -1; }
+}

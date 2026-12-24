@@ -1,0 +1,8 @@
+/* v1.6.95：選手資訊卡完整顯示；取消展開箭頭（放在最後載入） */
+html body.ko.ko.ko #koInfo .nm::after{display:none!important}
+html body.ko.ko.ko #koInfo .pn{pointer-events:none!important;overflow:visible!important;height:auto!important;max-height:none!important}
+html body.ko.ko.ko #koInfo :is(.st,.pz,.ft,.dt){display:flex!important;flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;max-height:none!important;gap:0 4px!important}
+html body.ko.ko.ko #koInfo .ft{display:block!important}
+html body.ko.ko.ko #koInfo .ft strong{display:inline!important}
+html body.ko.ko.ko #koInfo .dt .md{overflow:visible!important}
+html body.ko.ko.ko.mob #koInfo :is(.st div,.ft,.pz,.dt){font-size:clamp(8px,2.2vw,10px)!important;line-height:1.25!important}

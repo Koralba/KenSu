@@ -1,0 +1,38 @@
+/* 20-classic-polish.css ｜ v1.6.54 原本（手機）版面的質感優化：深色玻璃、細邊框、柔光、層次陰影、統一圓角與字距。只改外觀，不改尺寸與位置。 */
+:root{--g1:#13233aef;--g2:#080f1cf2;--hair:#ffffff33;--gold:#ffcf4a;--glow:0 8px 22px #000a}
+/* 計分／局數／BSO */
+body #bso{background:linear-gradient(180deg,#14243d,#08101d)!important;border:1px solid var(--hair);border-radius:14px;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #0008,var(--glow)}
+body #inn{text-shadow:0 2px 0 #7a5400,0 0 14px #ffcf4a66}
+body .lamp{border:1px solid #ffffff30;background:radial-gradient(circle at 35% 30%,#4a4a4a,#1c1c1c);box-shadow:inset 0 1px 2px #000a}
+body .lamp.on.b{background:radial-gradient(circle at 35% 30%,#a8ffb0,#27c43a);box-shadow:0 0 10px #3f4,inset 0 -1px 2px #0a4a12}
+body .lamp.on.s{background:radial-gradient(circle at 35% 30%,#fff3a0,#f0c000);box-shadow:0 0 10px #fd1,inset 0 -1px 2px #6a5000}
+body .lamp.on.o{background:radial-gradient(circle at 35% 30%,#ffb0b0,#e02020);box-shadow:0 0 10px #f33,inset 0 -1px 2px #5a0a0a}
+/* 投打資訊卡 */
+body .pbox{background:linear-gradient(180deg,#14243dee,#08101dee)!important;border:1px solid var(--hair);border-top:2px solid var(--gold);border-radius:12px;box-shadow:inset 0 1px 0 #ffffff22,var(--glow)}
+body .pbox .t{color:var(--gold);letter-spacing:.22em;text-shadow:0 1px 0 #0008}
+body .pbox .n{text-shadow:0 1px 2px #000a;letter-spacing:.02em}
+body .pbox .bar{border-radius:6px;background:#0008;box-shadow:inset 0 1px 3px #000c;overflow:hidden}
+body .pbox .bar i{border-radius:6px;box-shadow:inset 0 1px 0 #ffffff55}
+/* 按鈕 */
+body .abtn{position:relative;overflow:hidden;border:1px solid #ffffff66;background:linear-gradient(180deg,#27487a,#0f2342);box-shadow:inset 0 1px 0 #ffffff55,inset 0 -2px 0 #0006,0 6px 14px #000a;text-shadow:0 1px 2px #000a;letter-spacing:.03em;transition:transform .12s ease,filter .15s ease,box-shadow .2s ease}
+body .abtn::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,#ffffff30,#ffffff00);pointer-events:none}
+body .abtn:active{transform:translateY(1px) scale(.98);filter:brightness(.92)}
+body .abtn.on{background:linear-gradient(180deg,#ffa043,#e2610c);box-shadow:inset 0 1px 0 #ffffff77,inset 0 -2px 0 #7a2a0044,0 0 16px #ff7a1a88,0 6px 14px #000a}
+body .abtn.sec{background:linear-gradient(180deg,#24344f,#101a2c);border-color:#ffffff40}
+body .abtn .k{opacity:.7;font-style:normal;font-size:.8em}
+/* 揮棒／投球主鈕：加細外環光暈，保留原本各狀態顏色 */
+body #btnAct{border-color:#ffffffe6}
+/* 實況字幕與球速 */
+body #caption .tx{background:linear-gradient(90deg,#000000c4,#00000066);border-radius:0 12px 12px 0;box-shadow:0 6px 18px #0008;text-shadow:0 1px 2px #000}
+body #caption .sm{color:var(--gold)}
+body #spd{background:linear-gradient(180deg,var(--g1),var(--g2));border:1px solid var(--hair);border-radius:999px;box-shadow:inset 0 1px 0 #ffffff2a,0 4px 12px #0009}
+/* 打擊準度條、子面板 */
+body #pmeter{border-radius:14px;border:1px solid var(--hair);box-shadow:inset 0 1px 0 #ffffff2a,var(--glow)}
+body #sub{background:linear-gradient(180deg,#101c30f5,#080e1af5);border:1px solid var(--hair);border-radius:14px;box-shadow:var(--glow)}
+body #sub .pbtn{border-radius:10px;border:1px solid #ffffff22;background:linear-gradient(180deg,#ffffff12,#ffffff08);transition:background .15s,transform .1s}
+body #sub .pbtn:hover{background:linear-gradient(180deg,#ffffff24,#ffffff12)}body #sub .pbtn:active{transform:scale(.985)}
+/* 先發名單／計分板（電腦版兩側） */
+body #sb table{border-radius:10px;overflow:hidden;box-shadow:var(--glow)}
+/* 對話框 */
+body .qbox{border:1px solid var(--hair);border-radius:16px;box-shadow:inset 0 1px 0 #ffffff2a,0 18px 50px #000c}
+@media (prefers-reduced-motion:reduce){body .abtn,body #sub .pbtn{transition:none}}
