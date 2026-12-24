@@ -46,6 +46,10 @@
 <link rel="stylesheet" href="css/23-backdrop-and-detail.css">
 <link rel="stylesheet" href="css/24-polish-v2.css">
 <link rel="stylesheet" href="css/25-broadcast-flow.css">
+<link rel="stylesheet" href="css/26-info-full.css">
+<link rel="stylesheet" href="css/27-ui-refresh.css">
+<link rel="stylesheet" href="css/28-title-premium.css">
+<link rel="stylesheet" href="css/29-ui-crisp.css">
 </head>
 <body>
 <div id="wrap">
@@ -58,7 +62,7 @@
   <div class="kicker">Cam.Su</div>
   <div class="logo"><span class="l1">中職</span><span class="l2">野球</span><span class="l1 yr">2027</span><i class="tw" style="left:-.1em;top:.05em;animation-delay:.2s">✦</i><i class="tw" style="left:44%;top:-.12em;animation-delay:1.1s;font-size:.2em">✦</i><i class="tw" style="right:-.12em;top:.55em;animation-delay:1.9s">✦</i><i class="tw" style="left:20%;bottom:-.05em;animation-delay:2.4s;font-size:.18em">✦</i><i class="tw" style="right:30%;top:.1em;animation-delay:.7s;font-size:.16em">✦</i></div>
   <div class="en">CPBL 2027 SEASON</div>
-  <div class="tmenu"><button type="button" id="tmNormal" class="tmb tm-n"><i class="ico ball"></i><span class="tt"><b>一般模式</b><small>EXHIBITION</small></span><em class="chev" aria-hidden="true"></em></button><button type="button" id="tmCareer" class="tmb tm-c"><i class="ico star">★</i><span class="tt"><b>生涯模式</b><small>CAREER</small></span><em class="chev" aria-hidden="true"></em></button><button type="button" id="tmWbc" class="tmb tm-w"><i class="ico wbc"></i><span class="tt"><b>WBC經典賽模式</b><small>WORLD BASEBALL CLASSIC</small></span><em class="chev" aria-hidden="true"></em></button><button type="button" id="tmVersus" class="tmb tm-v"><i class="ico star">⚔</i><span class="tt"><b>網路對戰</b><small>ONLINE VERSUS</small></span><em class="chev" aria-hidden="true"></em></button><button type="button" id="tmSettings" class="tmb tmx"><i class="ico pwr">⚙</i><span class="tt"><b>設定</b><small>SETTINGS</small></span><em class="chev" aria-hidden="true"></em></button></div>
+  <div class="tmenu"><button type="button" id="tmNormal" class="tmb tm-n"><i class="tico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M13 11c6 6.5 6 19.5 0 26M35 11c-6 6.5-6 19.5 0 26"/><path d="M15.5 16.5l3.5-1.6M17.3 21.4l3.8-.6M17.3 26.6l3.8.6M15.5 31.5l3.5 1.6M32.5 16.5 29 14.9M30.7 21.4l-3.8-.6M30.7 26.6l-3.8.6M32.5 31.5 29 33.1" stroke-width="1.5"/></svg></i><span class="tt"><b>一般模式</b><small>EXHIBITION</small></span><em class="chev" aria-hidden="true"></em></button><button type="button" id="tmCareer" class="tmb tm-c"><i class="tico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9h22v9c0 8-4.6 13-11 13s-11-5-11-13z"/><path d="M13 13H7c0 7 3 10.5 8 11M35 13h6c0 7-3 10.5-8 11M24 31v6M16 40h16M19 37h10"/><path d="m24 13.5 1.8 3.8 4 .5-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4-.5z" stroke-width="1.4"/></svg></i><span class="tt"><b>生涯模式</b><small>CAREER</small></span><em class="chev" aria-hidden="true"></em></button><button type="button" id="tmWbc" class="tmb tm-w"><i class="tico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-11 9.500-11 24.5 0 34M24 7c11 9.500 11 24.5 0 34M10.500 14c8 4.500 19 4.500 27 0M10.500 34c8-4.500 19-4.500 27 0" stroke-width="1.6"/></svg></i><span class="tt"><b>WBC經典賽模式</b><small>WORLD BASEBALL CLASSIC</small></span><em class="chev" aria-hidden="true"></em></button><button type="button" id="tmVersus" class="tmb tm-v"><i class="tico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 39 6-6M12 27l9 9M17 32 39 10V8h-2L15 30M39 39l-6-6M36 27l-9 9M31 32 9 10V8h2l22 22"/></svg></i><span class="tt"><b>網路對戰</b><small>ONLINE VERSUS</small></span><em class="chev" aria-hidden="true"></em></button><button type="button" id="tmSettings" class="tmb tmx"><i class="tico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M21 7h6l1 5 3.5 2 4.800-1.700 3 5.200-3.800 3.300v4.400l3.800 3.300-3 5.200-4.800-1.700-3.500 2-1 5h-6l-1-5-3.500-2-4.800 1.700-3-5.200 3.800-3.300v-4.400l-3.800-3.300 3-5.200 4.800 1.700 3.500-2z"/></svg></i><span class="tt"><b>設定</b><small>SETTINGS</small></span><em class="chev" aria-hidden="true"></em></button></div>
   <div class="made"><small>— MADE BY CAM.SU</small>Cam.Su Studio</div>
 </div>
 
@@ -149,7 +153,9 @@
 <div id="lineup" class="hide"></div>
 <div id="audioPanel" class="hide">
   <div class="ap-h"><span>⚙ 設定（畫質／音樂／音效／震動）</span><button id="audioClose" type="button" aria-label="關閉">✕</button></div>
-  <div class="ap-t" style="margin-top:0">🖼 畫質</div>
+  <div class="ap-t" style="margin-top:0">🧢 球員風格</div>
+  <div id="lookSeg" class="gfx-seg" role="group" aria-label="球員風格"><button type="button" data-l="cute">可愛版</button><button type="button" data-l="real">寫實版</button></div>
+  <div class="ap-t">🖼 畫質</div>
   <div id="gfxSeg" class="gfx-seg" role="group" aria-label="遊戲畫質"><button type="button" data-g="high">高</button><button type="button" data-g="mid">中</button><button type="button" data-g="low">低</button></div>
   <div class="ap-s" id="gfxNote" style="margin-top:6px"></div>
   <div class="ap-s hide" id="gfxAA" style="margin-top:3px;color:#ffd34d;opacity:1">⚠ 抗鋸齒（邊緣平滑）要重新整理頁面後才會切換；其他項目已立即生效。</div>
@@ -215,6 +221,32 @@
 <script src="js/13zzd-video-style.js"></script>
 <script src="js/bundle08-13zze_13zzzzzzzzzzzzzzz.js"></script>
 <script src="js/bundle09-13zzzzzzzzzzzzzzzz_13zzzzzzzzzzzzzzzzzzzzzz.js"></script>
+<script src="js/13zzf-polish-1695.js"></script>
+<script src="js/13zzg-catcher-action.js"></script>
+<script src="js/13zzh-life-detail.js"></script>
+<script src="js/13zzi-real-gear.js"></script>
+<script src="js/13zzj-fine-detail.js"></script>
 <script src="js/14-bullpen-loop-boot.js"></script>
+<script src="js/15-ui-refresh.js"></script>
+<script src="js/16-feel.js"></script>
+<script src="js/17-env.js"></script>
+<script src="js/18-wxfx.js"></script>
+<script src="js/19-ballfx.js"></script>
+<script src="js/20-collision.js"></script>
+<script src="js/21-drama.js"></script>
+<script src="js/22-fielding.js"></script>
+<script src="js/23-motion-flow.js"></script>
+<script src="js/24-body-space.js"></script>
+<script src="js/25-premium.js"></script>
+<script src="js/26-body-motion.js"></script>
+<script src="js/27-solid-contact.js"></script>
+<script src="js/28-head-limit.js"></script>
+<script src="js/29-catch-posture.js"></script>
+<script src="js/30-adaptive-music.js"></script>
+<script src="js/31-visual-detail.js"></script>
+<script src="js/32-motion-natural.js"></script>
+<script src="js/33-env-light.js"></script>
+<script src="js/34-park-life.js"></script>
+<script src="js/36-player-look.js"></script>
 <div id="curtain" aria-hidden="true"><i class="cu-a"></i><i class="cu-b"></i><b class="cu-seam"></b><span></span></div>
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script></body></html>
