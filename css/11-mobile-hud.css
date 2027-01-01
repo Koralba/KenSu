@@ -1,0 +1,16 @@
+/* v1.19.6 手機 HUD：壘包移到左上、球員卡縮成小條（點一下展開） */
+html body.mob.ko.touch #koDia{left:calc(4px + env(safe-area-inset-left))!important;top:calc(4px + env(safe-area-inset-top))!important;transform:scale(.82)!important;transform-origin:0 0!important}
+html body.mob.ko.touch #koInfo{pointer-events:auto!important;opacity:.92;gap:4px!important}
+html body.mob.ko.touch #koInfo .pn{min-height:0!important;height:auto!important;padding-top:2px!important;padding-bottom:2px!important}
+html body.mob.ko.touch #koInfo:not(.kx) .pn>:is(.ft,.dt,.nx){display:none!important}
+@media (orientation:portrait){
+ html body.mob.ko.touch #koInfo{top:calc(58px + env(safe-area-inset-top))!important}
+ html body.mob.ko.touch #caption{font-size:11px!important;line-height:1.35!important;padding-top:4px!important;padding-bottom:4px!important}
+}
+@media (orientation:landscape){
+ html body.mob.ko.touch #koInfo{left:calc(72px + env(safe-area-inset-left))!important;top:calc(4px + env(safe-area-inset-top))!important;width:min(390px,calc(100vw - 390px))!important;right:auto!important}
+ html body.mob.ko.touch #koInfo:not(.kx) .pn{font-size:10px!important}
+}
+html body.mob.ko.touch #koInfo,html body.mob.ko.touch #koInfo .pn{height:auto!important;min-height:0!important;max-height:none!important;align-items:flex-start!important;align-self:flex-start!important}
+html body.mob.ko.touch #koInfo:not(.kx) .pn>.pz{display:none!important}
+html body.mob.ko.touch #koInfo:not(.kx) .pn>.st{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
