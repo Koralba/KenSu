@@ -31,7 +31,6 @@
 <link rel="stylesheet" href="css/08-versus.css">
 <link rel="stylesheet" href="css/09-koshien.css">
 <link rel="stylesheet" href="css/10-menu-glass.css">
-<link rel="stylesheet" href="css/11-mobile-hud.css">
 <link rel="stylesheet" href="css/11-game-glass.css">
 <link rel="stylesheet" href="css/12-wbc.css">
 <link rel="stylesheet" href="css/13-scroll-fix.css">
@@ -53,6 +52,7 @@
 <link rel="stylesheet" href="css/29-ui-crisp.css">
 <link rel="stylesheet" href="css/30-mobile-fit.css">
 <link rel="stylesheet" href="css/31-hud-pro.css">
+<link rel="stylesheet" href="css/40-liquid-glass.css">
 </head>
 <body>
 <div id="wrap">
@@ -158,6 +158,10 @@
   <div class="ap-h"><span>⚙ 設定（畫質／音樂／音效／震動）</span><button id="audioClose" type="button" aria-label="關閉">✕</button></div>
   <div class="ap-t" style="margin-top:0">🧢 球員風格</div>
   <div id="lookSeg" class="gfx-seg" role="group" aria-label="球員風格"><button type="button" data-l="cute">可愛版</button><button type="button" data-l="real">寫實版</button></div>
+  <div class="ap-t">打擊視角</div>
+  <div id="camSeg" class="gfx-seg" role="group" aria-label="打擊視角"><button type="button" data-c="pro">轉播低機位</button><button type="button" data-c="classic">經典高機位</button></div>
+  <div class="ap-t">玻璃透明度（左清透・右濃）</div>
+  <div class="ap-r"><input id="glassVol" type="range" min="0" max="100" step="1" value="50" aria-label="玻璃透明度"><span id="glassNum">50</span></div>
   <div class="ap-t">🖼 畫質</div>
   <div id="gfxSeg" class="gfx-seg" role="group" aria-label="遊戲畫質"><button type="button" data-g="high">高</button><button type="button" data-g="mid">中</button><button type="button" data-g="low">低</button></div>
   <div class="ap-s" id="gfxNote" style="margin-top:6px"></div>
@@ -246,7 +250,6 @@
 <script src="js/27-solid-contact.js"></script>
 <script src="js/28-head-limit.js"></script>
 <script src="js/29-catch-posture.js"></script>
-<script src="js/30-adaptive-music.js"></script>
 <script src="js/31-visual-detail.js"></script>
 <script src="js/32-motion-natural.js"></script>
 <script src="js/33-env-light.js"></script>
@@ -260,5 +263,13 @@
 <script src="js/41-atmosphere.js"></script>
 <script src="js/43-run-anim.js"></script>
 <div id="curtain" aria-hidden="true"><i class="cu-a"></i><i class="cu-b"></i><b class="cu-seam"></b><span></span></div>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script><script src="js/44-mobile-hud.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
+<script src="js/45-motion-blend.js"></script>
+<script src="js/50-stadium.js"></script>
+<script src="js/51-light.js"></script>
+<script src="js/52-cine.js"></script>
+<script src="js/53-batting.js"></script>
+<script src="audio/sfx-data.js"></script>
+<script src="js/54-sound.js"></script>
+<script src="js/55-score.js"></script>
 </body></html>
