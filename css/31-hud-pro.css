@@ -1,0 +1,155 @@
+/* 31-hud-pro.css ｜ v1.17.0 統一介面層（最後載入）：轉播風 HUD、按鈕、設定面板、選單與標題的各裝置排版。
+   設計語言：深墨藍底＋細邊＋單一琥珀金強調色；字級最小 10.5px；觸控目標至少 40px；所有邊距含安全區（瀏海／Home 條）。
+   想微調：改下面 :root 的變數即可。移除 baseball.html 的載入行就還原舊外觀 */
+:root {
+  --ui-ink: 11, 16, 28; --ui-line: rgba(255, 255, 255, .13); --ui-hi: #ffc24a; --ui-tx: #eef2fa; --ui-mut: #a9b5cb; --ui-r: 10px;
+  --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px); --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px);
+  --ui-sh: 0 6px 20px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+#hud, #menu, #lineup, #result, #audioPanel { font-variant-numeric: tabular-nums; }
+
+/* ── 1. 比賽資訊：記分板、下三棒、壘包、選手卡 ── */
+html body.ko #koHud#koHud #koTop, html body.ko #koHud#koHud .koSide, html body.ko #koHud#koHud #koInfo .pn {
+  background: rgba(var(--ui-ink), .80) !important; border: 1px solid var(--ui-line) !important; border-radius: var(--ui-r) !important; box-shadow: var(--ui-sh) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body.ko #koHud#koHud .koSide { width: clamp(150px, 12.2vw, 196px) !important; overflow: hidden; }
+html body.ko #koHud#koHud .koSide > :first-child { background: rgba(255, 255, 255, .055) !important; color: var(--ui-mut) !important; font-style: normal !important; font-weight: 800 !important; letter-spacing: .22em !important; font-size: 11px !important; text-shadow: none !important; -webkit-text-stroke: 0 !important; padding: 4px 0 3px !important; }
+html body.ko #koHud#koHud .koSide .rw { font-size: 13px !important; color: var(--ui-tx) !important; text-shadow: none !important; }
+html body.ko #koHud#koHud .koSide .rw u { background: rgba(255, 255, 255, .10) !important; color: #d6e2fb !important; box-shadow: none !important; border: 1px solid rgba(255, 255, 255, .12) !important; border-radius: 5px !important; }
+html body.ko #koHud#koHud #koDia { background: radial-gradient(circle, rgba(var(--ui-ink), .78) 0 62%, rgba(var(--ui-ink), .0) 72%) !important; border-radius: 50% !important; }
+html body.ko #koHud#koHud #koDia .ot { color: #fff !important; -webkit-text-stroke: 0 !important; font-style: normal !important; font-weight: 800 !important; letter-spacing: .02em !important; text-shadow: 0 1px 3px #000 !important; font-size: clamp(12px, 1.15vw, 17px) !important; }
+html body.ko #koHud#koHud #koDia .fr { border-color: rgba(255, 255, 255, .20) !important; border-width: 3px !important; }
+html body.ko #koHud#koHud #koDia .bs { background: #dfe5f1 !important; }
+html body.ko #koHud#koHud #koDia .bs.on { background: var(--ui-hi) !important; box-shadow: 0 0 12px rgba(255, 176, 40, .9) !important; }
+html body.ko:not(.mob) #koHud#koHud #koInfo { width: clamp(300px, 27vw, 408px) !important; gap: 6px !important; right: calc(14px + var(--sr)) !important; bottom: calc(12px + var(--sb)) !important; }
+html body.ko:not(.mob) #koHud#koHud #koInfo .st { background: rgba(255, 255, 255, .045) !important; border-bottom: 1px solid var(--ui-line) !important; padding: 5px 4px 4px !important; }
+html body.ko:not(.mob) #koHud#koHud #koInfo .st div { font-size: 10.5px !important; color: var(--ui-mut) !important; font-weight: 700 !important; }
+html body.ko:not(.mob) #koHud#koHud #koInfo .st div b { font-size: 14px !important; color: #fff !important; }
+html body.ko #koHud#koHud #koInfo .nm { background: none !important; box-shadow: none !important; color: #fff !important; }
+html body.ko #koHud#koHud #koInfo .pn.bt { border-left: 3px solid #ff9d42 !important; } html body.ko #koHud#koHud #koInfo .pn.pt { border-left: 3px solid #58a8ff !important; }
+html body.ko:not(.mob) #koHud#koHud #koInfo .nm { font-size: 15px !important; margin: 4px 4px 0 !important; padding: 2px 5px !important; }
+html body.ko:not(.mob) #koHud#koHud #koInfo .ft, html body.ko:not(.mob) #koHud#koHud #koInfo .pz { font-size: 11px !important; padding: 2px 9px 3px !important; line-height: 1.5 !important; }
+html body.ko #koHud#koHud #koInfo .pz i { background: rgba(255, 255, 255, .07) !important; border-color: rgba(255, 255, 255, .12) !important; border-left-color: var(--c, #fff) !important; border-radius: 5px !important; }
+html body.ko #koHud#koHud #koInfo .pz i.on { background: rgba(255, 194, 74, .24) !important; border-color: var(--ui-hi) !important; box-shadow: none !important; }
+
+/* ── 2. 實況字幕 ── */
+html body #hud #caption #capTx#capTx { background: rgba(var(--ui-ink), .80) !important; border: 1px solid var(--ui-line) !important; border-left: 3px solid var(--ui-hi) !important; border-radius: 8px !important; box-shadow: var(--ui-sh) !important; color: var(--ui-tx) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; text-shadow: none !important; }
+html body:not(.mob) #hud #caption #capTx#capTx { margin-left: 0 !important; max-width: min(34vw, 520px) !important; font-size: clamp(14px, 1.2vw, 18px) !important; line-height: 1.45 !important; padding: 7px 14px !important; }
+html body:not(.mob) #hud #caption#caption { left: calc(14px + var(--sl)) !important; right: auto !important; bottom: calc(12px + var(--sb)) !important; width: auto !important; max-width: 36vw !important; padding: 0 !important; text-align: left !important; background: none !important; }
+
+/* ── 3. 操作按鈕：同一種膠囊、同一種狀態燈 ── */
+html body #hud#hud#hud #acts .abtn, html body #hud#hud#hud #touchBtns #btnPow, html body #hud#hud#hud #touchBtns #btnBuntT, html body #hud#hud#hud #acts #actMore button {
+  background: linear-gradient(180deg, rgba(40, 54, 84, .94), rgba(18, 26, 44, .94)) !important; border: 1px solid rgba(255, 255, 255, .17) !important; border-radius: 999px !important; color: var(--ui-tx) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(255, 255, 255, .12) !important; font-weight: 700 !important; letter-spacing: .04em !important; text-shadow: none !important; }
+html body #hud#hud#hud #acts .abtn.on, html body #hud#hud#hud #touchBtns #btnPow.on, html body #hud#hud#hud #touchBtns #btnBuntT.on, html body #hud#hud#hud #acts #actMore button.on {
+  background: linear-gradient(180deg, #ffd36a, #f09a1e) !important; color: #271500 !important; border-color: #ffe7ad !important; box-shadow: 0 4px 16px rgba(255, 160, 30, .42), inset 0 1px 0 rgba(255, 255, 255, .55) !important; }
+html body #hud#hud#hud #btnPow::before, html body #hud#hud#hud #btnBuntT::before, html body #hud#hud#hud #acts #btnPowPc::before, html body #hud#hud#hud #acts #btnBunt::before, html body #hud#hud#hud #acts #btnHint::before {
+  width: 8px !important; height: 8px !important; left: 13px !important; top: 50% !important; transform: translateY(-50%) !important; margin: 0 !important; border: 0 !important; border-radius: 50% !important; background: #64708a !important; box-shadow: none !important; animation: none !important; }
+html body #hud#hud#hud #btnPow.on::before, html body #hud#hud#hud #btnBuntT.on::before, html body #hud#hud#hud #acts #btnPowPc.on::before, html body #hud#hud#hud #acts #btnBunt.on::before, html body #hud#hud#hud #acts #btnHint.on::before { background: #2f8f3e !important; box-shadow: 0 0 0 2px rgba(255, 255, 255, .65) !important; }
+html body #hud#hud#hud #btnPow, html body #hud#hud#hud #btnBuntT, html body #hud#hud#hud #acts #btnPowPc, html body #hud#hud#hud #acts #btnBunt, html body #hud#hud#hud #acts #btnHint { padding-left: 30px !important; }
+html body #hud#hud#hud #acts .abtn .k { background: rgba(255, 255, 255, .12) !important; color: var(--ui-hi) !important; border: 0 !important; border-radius: 5px !important; padding: 1px 6px !important; font-size: 11px !important; font-style: normal !important; }
+html body #hud#hud#hud #acts .abtn.on .k { background: rgba(0, 0, 0, .16) !important; color: #3a1f00 !important; }
+html body #hud#hud#hud #acts :is(#btnPowPc, #btnBunt, #btnHint, #btnRosin, #btnAssist)::after, html body #hud#hud#hud #btnPow::after, html body #hud#hud#hud #btnBuntT::after { display: none !important; }
+html body #hud#hud#hud #acts :is(#btnRosin, #btnAssist)::before { content: '' !important; position: absolute !important; width: 8px !important; height: 8px !important; left: 13px !important; top: 50% !important; transform: translateY(-50%) !important; border: 0 !important; border-radius: 50% !important; background: #64708a !important; box-shadow: none !important; animation: none !important; }
+html body #hud#hud#hud #acts :is(#btnRosin, #btnAssist).on::before { background: #2f8f3e !important; box-shadow: 0 0 0 2px rgba(255, 255, 255, .65) !important; }
+html body #hud#hud#hud :is(#btnPow, #btnBuntT, #btnPowPc, #btnBunt, #btnHint)::before { content: '' !important; display: block !important; position: absolute !important; inset: auto auto auto 13px !important; top: 50% !important; }
+html body #hud#hud#hud #acts :is(#btnRosin, #btnAssist) { padding-left: 30px !important; }
+html body #hud #caption .sm { display: none !important; }
+/* 電腦版：按鈕移到畫面底部中央，不再蓋住打者 */
+html body:not(.mob) #hud#hud #acts { left: 50% !important; right: auto !important; top: auto !important; bottom: calc(14px + var(--sb)) !important; transform: translateX(-50%) !important; justify-content: center !important; gap: 8px !important; }
+@media (max-width: 1240px) { html body:not(.mob) #hud#hud #acts { bottom: calc(66px + var(--sb)) !important; } }
+
+/* ── 4. 手機／平板比賽畫面 ── */
+html body.mob #hud#hud#hud #touchBtns { width: auto !important; height: auto !important; right: calc(10px + var(--sr)) !important; bottom: calc(46px + var(--sb)) !important; display: none; }
+html body.mob #hud#hud#hud #touchBtns.on { display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 8px !important; }
+html body.mob #hud#hud#hud #touchBtns .pwRow { display: flex !important; gap: 8px !important; position: static !important; }
+html body.mob #hud#hud#hud #touchBtns #btnPow, html body.mob #hud#hud#hud #touchBtns #btnBuntT { position: relative !important; inset: auto !important; width: auto !important; min-width: 78px !important; height: 40px !important; font-size: 14px !important; padding: 0 14px 0 28px !important; margin: 0 !important; }
+html body.mob #hud#hud#hud #touchBtns #btnAct { position: relative !important; inset: auto !important; width: 88px !important; height: 88px !important; margin: 0 !important; }
+html body.mob #hud#hud #acts .abtn { min-height: 40px !important; font-size: 13px !important; }
+html body.mob #hud#hud #acts { left: calc(10px + var(--sl)) !important; bottom: calc(46px + var(--sb)) !important; }
+html body.mob #hud#hud #caption#caption { left: calc(10px + var(--sl)) !important; right: auto !important; bottom: calc(10px + var(--sb)) !important; max-width: calc(100vw - 20px - var(--sl) - var(--sr)) !important; width: auto !important; padding: 0 !important; }
+html body.mob #hud#hud #caption #capTx#capTx { font-size: 12.5px !important; line-height: 1.4 !important; padding: 4px 10px !important; margin: 0 !important; max-width: 100% !important; }
+html body.mob #hud#hud #movePad { left: calc(10px + var(--sl)) !important; bottom: calc(96px + var(--sb)) !important; top: auto !important; }
+
+
+
+
+
+@media (orientation: portrait) { }
+@media (orientation: landscape) { }
+/* 橫放提示：移到畫面中段、8 秒後自動淡出，不再擋住短打／強打 */
+html body #rot#rot { left: 50% !important; right: auto !important; top: 33% !important; bottom: auto !important; transform: translateX(-50%) !important; width: max-content !important; max-width: 84vw !important; background: rgba(var(--ui-ink), .90) !important; border: 1px solid var(--ui-line) !important; border-radius: 999px !important; color: var(--ui-tx) !important; font-size: 12.5px !important; padding: 8px 16px !important; box-shadow: var(--ui-sh) !important; animation: uiTip 8s ease forwards !important; }
+@keyframes uiTip { 0% { opacity: 0; } 6%, 86% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+/* 平板：不再沿用手機的小字 */
+@media (min-width: 740px) and (min-height: 600px) {
+  
+  
+  
+  
+  html body.mob #hud#hud #acts .abtn { min-height: 48px !important; font-size: 16px !important; padding-right: 20px !important; padding-left: 34px !important; } html body.mob #hud#hud #acts #btnMore { padding-left: 20px !important; }
+  html body.mob #hud#hud#hud #touchBtns #btnPow, html body.mob #hud#hud#hud #touchBtns #btnBuntT { height: 52px !important; font-size: 17px !important; min-width: 100px !important; padding-left: 36px !important; }
+  html body.mob #hud#hud#hud #touchBtns #btnAct { width: 118px !important; height: 118px !important; } html body.mob #hud#hud#hud #touchBtns { right: calc(20px + var(--sr)) !important; bottom: calc(56px + var(--sb)) !important; }
+  html body.mob #hud#hud #acts { left: calc(20px + var(--sl)) !important; bottom: calc(60px + var(--sb)) !important; } html body.mob #hud#hud #caption #capTx#capTx { font-size: 16px !important; padding: 7px 14px !important; } html body.mob #hud#hud #caption#caption { left: calc(20px + var(--sl)) !important; bottom: calc(14px + var(--sb)) !important; }
+  html body.mob #hud#hud #movePad { width: 112px !important; height: 112px !important; left: calc(20px + var(--sl)) !important; bottom: calc(122px + var(--sb)) !important; }
+}
+@media (min-width: 740px) and (min-height: 600px) and (orientation: portrait) { }
+@media (min-width: 740px) and (min-height: 600px) and (orientation: landscape) { }
+
+/* ── 5. 設定面板：分組卡片＋分段選擇器 ── */
+html body #audioPanel#audioPanel { background: linear-gradient(180deg, #141d31, #0c1322) !important; border: 1px solid rgba(255, 255, 255, .15) !important; border-radius: 18px !important; box-shadow: 0 24px 70px rgba(0, 0, 0, .6) !important; color: var(--ui-tx) !important; padding: 0 18px calc(18px + var(--sb)) !important; width: min(560px, calc(100vw - 24px)) !important; max-height: min(88vh, 860px) !important; max-height: min(88dvh, 860px) !important; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: thin; }
+html body #audioPanel#audioPanel .ap-h { position: sticky !important; top: 0 !important; z-index: 3 !important; margin: 0 -18px 10px !important; padding: 14px 64px 12px 18px !important; background: rgba(18, 26, 44, .97) !important; border-bottom: 1px solid var(--ui-line) !important; color: #fff !important; font-size: 16px !important; font-weight: 800 !important; text-align: left !important; }
+html body #audioPanel#audioPanel #audioClose { position: absolute !important; right: 12px !important; top: 50% !important; transform: translateY(-50%) !important; width: 40px !important; height: 40px !important; border-radius: 50% !important; background: rgba(255, 255, 255, .09) !important; border: 1px solid rgba(255, 255, 255, .15) !important; color: #fff !important; box-shadow: none !important; }
+html body #audioPanel#audioPanel .ap-t { color: var(--ui-mut) !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: .03em !important; margin: 18px 0 7px !important; }
+html body #audioPanel#audioPanel .ap-s { color: #8f9cb5 !important; font-size: 12px !important; line-height: 1.6 !important; opacity: 1 !important; }
+html body #audioPanel#audioPanel .gfx-seg { display: flex !important; gap: 4px !important; padding: 4px !important; background: rgba(0, 0, 0, .34) !important; border: 1px solid rgba(255, 255, 255, .09) !important; border-radius: 12px !important; }
+html body #audioPanel#audioPanel .gfx-seg button { flex: 1 !important; min-height: 42px !important; margin: 0 !important; background: transparent !important; border: 1px solid transparent !important; border-radius: 9px !important; color: #c8d2e6 !important; font-weight: 700 !important; font-size: 15px !important; box-shadow: none !important; text-shadow: none !important; }
+html body #audioPanel#audioPanel .gfx-seg button.on { background: linear-gradient(180deg, #ffd36a, #f2a22a) !important; color: #271500 !important; box-shadow: 0 2px 10px rgba(255, 160, 30, .32) !important; }
+html body #audioPanel#audioPanel .ap-sw { min-height: 46px !important; width: 100% !important; text-align: left !important; padding: 0 16px !important; background: rgba(255, 255, 255, .06) !important; border: 1px solid rgba(255, 255, 255, .12) !important; border-radius: 12px !important; color: #c8d2e6 !important; font-weight: 700 !important; font-size: 15px !important; box-shadow: none !important; text-shadow: none !important; position: relative !important; }
+html body #audioPanel#audioPanel .ap-sw::after { content: '' !important; position: absolute !important; right: 14px !important; top: 50% !important; width: 44px !important; height: 26px !important; margin-top: -13px !important; border-radius: 13px !important; background: radial-gradient(circle at 13px 50%, #e6ebf5 0 9px, transparent 9.6px), #46526b !important; }
+html body #audioPanel#audioPanel .ap-sw.on { color: #fff !important; border-color: rgba(255, 194, 74, .42) !important; } html body #audioPanel#audioPanel .ap-sw.on::after { background: radial-gradient(circle at 31px 50%, #fff 0 9px, transparent 9.6px), #f0a024 !important; }
+html body #audioPanel#audioPanel input[type=range] { accent-color: var(--ui-hi); height: 32px !important; }
+
+/* ── 6. 比賽設定選單 ── */
+html body #menu#menu .mbar { padding: 10px calc(12px + var(--sr)) calc(10px + var(--sb)) calc(12px + var(--sl)) !important; gap: 8px !important; background: linear-gradient(180deg, rgba(9, 15, 27, 0), rgba(9, 15, 27, .93) 30%) !important; }
+html body #menu#menu .mbar button { white-space: nowrap !important; min-height: 50px !important; }
+@media (max-width: 560px) { html body #menu#menu .mbar { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; } html body #menu#menu .mbar .qbtn { font-size: 13px !important; padding: 0 4px !important; min-height: 42px !important; } html body #menu#menu .mbar #startBtn { grid-column: 1 / -1 !important; order: -1 !important; width: 100% !important; } }
+html body #menu#menu .pill { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; }
+html body #menu#menu select { min-height: 42px !important; font-size: 15px !important; border-radius: 10px !important; background: #0f182a !important; border: 1px solid rgba(255, 255, 255, .20) !important; padding: 5px 12px !important; flex: 1; }
+html body #menu#menu details > summary { min-height: 46px; display: flex !important; align-items: center; justify-content: center; cursor: pointer; }
+@media (min-width: 900px) and (max-height: 900px) { html body #menu#menu details:not([open]) > summary { min-height: 40px; padding: 4px !important; } html body #menu#menu details:not([open]) { padding: 4px !important; } }
+
+/* ── 7. 標題畫面：矮螢幕不重疊、左下角署名不被裁切 ── */
+html body #title#title .made { left: calc(18px + var(--sl)) !important; bottom: calc(14px + var(--sb)) !important; overflow: visible !important; width: auto !important; max-width: none !important; white-space: nowrap !important; clip-path: none !important; }
+@media (orientation: landscape) and (max-height: 480px) {
+  html body #title#title .kicker { display: none !important; } html body #title#title .logo { font-size: min(21vh, 11.5vw) !important; margin-top: 2vh !important; } html body #title#title .en { margin-top: 1.4vh !important; font-size: 10px !important; } html body #title#title .made { transform: scale(.82); transform-origin: left bottom; }
+}
+@media (max-width: 430px) { html body #title#title .tmb { overflow: hidden; } html body #title#title #tmWbc *, html body #title#title .tmb b, html body #title#title .tmb span { letter-spacing: 0 !important; } }
+@media (prefers-reduced-motion: reduce) { html body #rot#rot { animation-duration: 8s !important; } }
+
+/* ── 8. 比賽結算：矮螢幕按鈕固定在底部，不會被擠出畫面 ── */
+html body #result#result .rbtns button { min-height: 48px !important; border: 1px solid rgba(255, 255, 255, .30) !important; border-radius: 14px !important; box-shadow: 0 6px 18px rgba(0, 0, 0, .35) !important; }
+@media (max-height: 520px) {
+  html body #result#result { padding: 8px 12px 0 !important; } html body #result#result .rbox { gap: 4px !important; }
+  html body #result#result :is(.trophy, .hug) { font-size: 30px !important; } html body #result#result .rbox > h2 { font-size: 30px !important; margin: 0 !important; } html body #result#result .enc { font-size: 15px !important; line-height: 1.4 !important; } html body #result#result .rmini { font-size: 13px !important; line-height: 1.5 !important; } html body #result#result .tips { font-size: 12px !important; padding: 3px 12px !important; }
+  html body #result#result .rbtns { position: sticky !important; bottom: 0 !important; z-index: 5 !important; width: 100% !important; padding: 8px 0 calc(10px + var(--sb)) !important; margin: 0 !important; background: linear-gradient(180deg, rgba(8, 17, 31, 0), rgba(8, 17, 31, .94) 40%) !important; }
+}
+
+/* ── 9. 直式手機：左下按鈕列換行、不壓到右下大按鈕；球種選單放在投球鈕上方 ── */
+@media (orientation: portrait) and (max-width: 739px) {
+  html body.mob #hud#hud #acts { max-width: calc(100vw - 122px - var(--sl) - var(--sr)) !important; flex-wrap: wrap-reverse !important; gap: 6px !important; justify-content: flex-start !important; }
+  html body.mob #hud#hud #acts .abtn { min-height: 38px !important; font-size: 12.5px !important; padding-right: 12px !important; }
+  html body.mob #hud#hud#hud #pitchPanel { right: calc(10px + var(--sr)) !important; left: auto !important; bottom: calc(146px + var(--sb)) !important; top: auto !important; }
+  html body.mob #hud#hud #movePad { bottom: calc(140px + var(--sb)) !important; }
+}
+
+/* ── 10. 電腦版字幕：限寬＋最多兩行，永遠不壓到中央按鈕 ── */
+html body:not(.mob) #hud#hud #caption#caption { max-width: min(36vw, calc(50vw - 300px)) !important; }
+html body:not(.mob) #hud#hud #caption #capTx#capTx { max-width: 100% !important; }
+@media (max-width: 1240px) { html body:not(.mob) #hud#hud #caption#caption { max-width: 54vw !important; } }
+
+/* ── 11. 賽前編成／生涯：可讀性 ── */
+html body .cr-box button.pri, html body .cr-btns button.pri { background: linear-gradient(180deg, #ffd36a, #f2a22a) !important; color: #271500 !important; font-weight: 800 !important; text-shadow: none !important; border-color: #ffe3a0 !important; min-height: 42px; }
+html body #lineup#lineup .lu2 > header button { white-space: nowrap !important; min-height: 42px !important; }
+html body #lineup#lineup .lu2 select, html body #lineup#lineup .lu2 .ord button { min-height: 34px; }
+@media (max-width: 640px) { html body #lineup#lineup .lu2 > header { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; } html body #lineup#lineup .lu2 > header > span { display: none !important; } html body #lineup#lineup .lu2 > header button { font-size: 14px !important; padding: 6px 4px !important; width: 100% !important; }
+  html body #lineup#lineup .lu2 > footer { padding-bottom: calc(8px + var(--sb)) !important; box-shadow: 0 -10px 16px #0c1626; margin-bottom: 0 !important; bottom: -1px !important; } }
